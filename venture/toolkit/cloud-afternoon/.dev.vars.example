@@ -1,0 +1,2 @@
+# Copy to .dev.vars (git-ignored). Use the toolkit_worker role, never the database owner.
+DATABASE_URL=postgresql://toolkit_worker:<password>@<host>/neondb?sslmode=require

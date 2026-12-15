@@ -4,6 +4,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-15 | Build the default venture, Ledger Desk | Ledger Desk; my own idea | An academy default I kept | Learn the whole company on the guided example first | None yet: no customer conversations | An idea of my own tested with real people |
 | 2026-12-15 | Monthly budget for the company: $1 | A larger budget; the zero-cost route | Me | I have very little money, and the toolkit costs cents | First real model run cost $0.0138 | A paid Cloudflare plan or real customers |
+| 2026-12-16 | Stay on the free plans of Cloudflare and Neon; no paid upgrade | Cloudflare Workers Paid ($5 a month minimum); Neon Launch (pay per use) | Me | I set a $1 limit and will use the free limits | Step 5 runs on both free plans; the numbers for 10 and 1,000 customers are an untested estimate | Paying customers, or traffic near a free limit |
 
 ## Starting guesses (not evidence)
 
