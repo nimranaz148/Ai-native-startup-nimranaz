@@ -28,7 +28,7 @@ export type Result = {
   responses: Anthropic.Message[];
 };
 
-export async function runWorker(task: string, createMessage: CreateMessage, model = "claude-opus-5-5"): Promise<Result> {
+export async function runWorker(task: string, createMessage: CreateMessage, model = "claude-haiku-5-5"): Promise<Result> {
   const messages: Anthropic.MessageParam[] = [{ role: "user", content: task }];
   const calls: CallTrace[] = [];
   const responses: Anthropic.Message[] = [];

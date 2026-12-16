@@ -1,0 +1,42 @@
+description: Step 6 - categorize a bank line (made-up bakery data)
+
+prompts:
+  - |
+    Suggest a category for the bank line '{{line}}'.
+    Answer in exactly two lines:
+    Category: <one category from the chart of accounts, written exactly as in the chart, or Ask the owner if the line alone is not enough or none fits>
+    Reason: <one or two sentences>
+
+providers:
+  - id: file://provider.ts
+    label: opus-5-5
+    config:
+      model: claude-opus-5-5
+  - id: file://provider.ts
+    label: haiku-5-5
+    config:
+      model: claude-haiku-5-5
+
+tests: file://cases.ts
+
+defaultTest:
+  options:
+    provider: file://judge.ts
+  assert:
+    - type: javascript
+      metric: category
+      value: file://check-category.cjs
+    - type: llm-rubric
+      metric: reason
+      threshold: 1
+      value: |
+        Judge only the "Reason:" line for the bank line "{{line}}", not whether the category is the expected one.
+        Context the worker was given: the business is a bakery (bakery-demo) with a fixed chart of accounts.
+        Saying it is a bakery is therefore not an invented fact.
+        sound (score 1): the reason follows from what the bank line says, and admits doubt where the line does not settle it.
+        weak (score 0.5): partly supported, or it states an assumption as if it were certain.
+        wrong (score 0): it does not follow from the line, or invents facts.
+        Reply with JSON only: {"reason": "sound|weak|wrong: why", "score": 1|0.5|0, "pass": true only if sound}
+
+evaluateOptions:
+  maxConcurrency: 1
