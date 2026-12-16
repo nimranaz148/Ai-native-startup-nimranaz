@@ -24,6 +24,10 @@ Not created by this step, so leave it alone: my account's `workers.dev` subdomai
   - Check: the project list no longer shows it.
   - Do not delete any other project, or anything in the Vercel-managed organization.
 
+- [ ] **Second temporary project `ledger-desk-toolkit`** (id `raspy-truth-11834365`), made on 2026-12-17 for the write tests.
+  - Delete and check the same way as above.
+  - **Not deleted yet (2026-12-17):** I chose to leave it for now. It is on the Free plan and holds only made-up rows.
+
 ## On my computer
 
 - [x] Delete `.dev.vars` and `.env.owner` (both ignored by Git, both hold connection strings). Done by the AI on 2026-12-16.

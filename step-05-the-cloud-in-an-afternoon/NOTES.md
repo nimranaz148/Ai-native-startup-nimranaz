@@ -55,6 +55,12 @@ Source: Neon's plans page, read on 2026-12-16 (https://neon.com/docs/introductio
   2. restored FORCE, owner still `toolkit_worker`: all 4 **passed**, so FORCE was what held the wall;
   3. restored the owner to `neondb_owner` and removed the temporary grants. Checked: enabled, forced, worker can read but not write or create.
 
+### Added after the first tag: writing across the wall (2026-12-17)
+- The first version proved only reads. On a new temporary Neon project I let the Worker role write (`migrations/0002_worker_writes.sql`) and the AI added `test/write-wall.test.ts`: A can write its own row (control); A cannot insert a row for B, move its row to B, or change or delete B's rows.
+- `npm test`: 11 of 11 passed; typecheck passed.
+- Shown failing: with the policy's `WITH CHECK` set to `true`, A did insert a row for B and 2 tests failed. The "move my row to B" test still passed, because an UPDATE that reads the table also applies the `USING` rule to the new row. Policy restored and the planted row deleted; 11 of 11 passed again.
+- This was run locally. The deployed Worker was already deleted and was not redeployed. The temporary Neon project is **not deleted yet** (see `CLEANUP.md`).
+
 ## 6. Deploy, screenshot, CLEANUP.md
 - I set the `DATABASE_URL` secret myself (`cf workers secrets update`), then approved the second `cf deploy`.
 - Public URL checked by the AI: `/hello` 200; `/count/alpha-books` 200; `/rows` returned 2 rows for alpha-books, 1 for beta-traders, and 400 without the header.
@@ -70,7 +76,7 @@ Source: Neon's plans page, read on 2026-12-16 (https://neon.com/docs/introductio
 | Area | Grade | Evidence and gap |
 | --- | --- | --- |
 | Correctness | 9 | 7/7 passed before cleanup; typecheck passes; 3 Worker tests re-run after cleanup. The wall tests cannot be re-run now that the database is deleted. The cause of the first `1101` errors is not proven. |
-| Safety, isolation, privacy | 9 | Reads are proven walled off and no secret matched a scan of the new files. **Gap:** no test tries to write another company's row, so the policy's `WITH CHECK` is untested (the Worker role cannot write at all). `/rows` trusted a header while it was live. |
+| Safety, isolation, privacy | 9 | Reads are proven walled off and no secret matched a scan of the new files. The gap found here (no write test) was fixed afterwards: see section 5. Grade not re-scored by a second AI. `/rows` trusted a header while it was live. |
 | Clarity | 9.5 | One notes file, a migration, `CLEANUP.md`. |
 
 The 9.5 target is not reached in the first two areas; the gaps above are left open and written down.
